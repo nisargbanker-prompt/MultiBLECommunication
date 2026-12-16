@@ -4,12 +4,16 @@ import android.content.Context
 
 class PromptBLE {
     companion object {
+        @Volatile
         var context: Context? = null
+
+        @Volatile
         var storageManager: FileStorageManager? = null
 
         fun init(context: Context) {
-            this.context = context.applicationContext
-            storageManager = FileStorageManager(context)
+            val appContext = context.applicationContext
+            this.context = appContext
+            storageManager = FileStorageManager(appContext)
         }
     }
 }
